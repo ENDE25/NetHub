@@ -429,7 +429,8 @@
       '</div>' + (mini ? overlayHtml + dots : ipHtml + (chips ? '<div class="node-chips">' + chips + '</div>' : '') + netHtml + svcHtml +
       (kids.length ? (n.collapsed
         ? '<button type="button" class="node-collapsed" data-act="toggle">' + Icons.svg('chevronRight', 12) + kids.length + (kids.length === 1 ? ' item' : ' items') + '</button>'
-        : '<div class="node-children"></div>') : '') +
+        : '<div class="node-children' + (n.childLayout ? ' child-grid' : '') + '"' +
+          (n.childLayout ? ' style="--cols:' + (n.childLayout === 'row' ? kids.length : Math.min(4, Math.max(1, Math.ceil(kids.length / 3)))) + '"' : '') + '></div>') : '') +
       (foot ? '<div class="node-foot">' + foot + '</div>' : '') + overlayHtml + dots);
 
     const holder = el.querySelector(':scope > .node-children');

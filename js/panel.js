@@ -645,6 +645,7 @@
       (canHost ? '<div class="hint-line">Add virtual machines or containers. You can also drag a "Virtual" type from the library onto this node.</div>' : '<div class="field-note">This node type cannot host items.</div>') +
       '<div class="child-list" data-role="list"></div>' +
       (canHost ? '<div class="add-row" data-role="add-row"></div>' : '') +
+      (kids.length > 1 && canHost ? field('Contents layout', selectHtml('childLayout', [{ v: '', l: 'Vertical (one column)' }, { v: 'grid', l: 'Columns (groups of 3)' }, { v: 'row', l: 'Horizontal (one row)' }], n.childLayout || '')) : '') +
       (kids.length ? '<label class="checkbox-row"><input type="checkbox" data-f="collapsed"' + (n.collapsed ? ' checked' : '') + '/><span>Show collapsed on the map (single summary)</span></label>' : '');
     const list = wrap.querySelector('[data-role="list"]');
     kids.forEach((c) => {

@@ -649,6 +649,8 @@ kbd {
 
 /* Nested nodes (VMs, containers...) */
 .node-children { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.node-children.child-grid { display: grid; grid-template-columns: repeat(var(--cols, 1), 176px); align-items: start; }
+.node:has(> .node-children.child-grid), .node-child:has(> .node-children.child-grid) { max-width: none; }
 .node-child { position: relative; background: var(--card-bg); border: 1px solid var(--card-edge); border-radius: var(--radius-sm); padding: 7px 8px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, opacity 0.2s; }
 .node-child.has-vpn-ips { padding-bottom: 26px; }
 .node-child:hover { border-color: var(--card-edge-hover); box-shadow: var(--shadow-sm); }

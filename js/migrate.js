@@ -216,6 +216,7 @@
     n.collapsed = !!raw.collapsed;
     n.mini = !!raw.mini;
     n.layout = ['grid', 'row', 'column'].includes(raw.layout) ? raw.layout : 'grid';
+    n.childLayout = ['grid', 'row'].includes(raw.childLayout) ? raw.childLayout : '';
     n.notes = str(raw.notes);
     n.fields = arr(raw.fields).filter(isObj).map((f) => ({ k: str(f.k), v: str(f.v) }));
     n.isp = str(raw.isp);
