@@ -134,6 +134,62 @@
   color-scheme: light;
 }
 :root[data-theme="light"] .node-isp-label { text-shadow: none; }
+
+/* ------------------------------ Graphite theme ------------------------------ */
+/* Neutral near-black greys with a bright green accent (grid-operations dashboard look). */
+:root[data-theme="graphite"] {
+  --bg: #161616;
+  --bg-soft: #1a1a1a;
+  --chrome: #111111;
+  --bg-elevated: #1f1f1f;
+  --surface: #242424;
+  --surface-hover: #2e2e2e;
+  --border: #2f2f2f;
+  --border-strong: #404040;
+  --border-strong-hover: #585858;
+  --text: #ececec;
+  --text-dim: #a6a6a6;
+  --text-faint: #929292;
+
+  --accent: #2fe07a;
+  --accent-strong: #22c768;
+  --accent-soft: rgba(47, 224, 122, 0.14);
+  --accent-text: #06180d;
+
+  --blue: #5fa4ff;
+  --blue-soft: rgba(95, 164, 255, 0.14);
+  --amber: #f5b335;
+  --amber-soft: rgba(245, 179, 53, 0.14);
+  --purple: #b98cff;
+  --purple-soft: rgba(185, 140, 255, 0.14);
+
+  --node-bg: linear-gradient(#202020, #202020);
+  --node-child-bg: linear-gradient(#2a2a2a, #2a2a2a);
+  --child-edge: #3b3b3b;
+  --foot-line: #353535;
+  --nested: #7a7a7a;
+  --scroll-hover: #4a4a4a;
+  --sel-line: #2fe07a;
+  --sel-glow: rgba(47, 224, 122, 0.3);
+  --sel-ring: rgba(47, 224, 122, 0.5);
+  --sel-filter: brightness(1.1);
+  --sel-filter-child: brightness(1.15);
+  --endpoint-bg: linear-gradient(#242424, #242424);
+  --endpoint-edge: #3d3d3d;
+  --endpoint-edge-hover: #5a5a5a;
+  --gateway-bg: linear-gradient(#123824, #123824);
+  --gateway-edge: #238a52;
+  --gateway-edge-hover: #2fb468;
+  --gateway-flat: #123824;
+  --endpoint-flat: #242424;
+  --scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+:root[data-theme="graphite"] .topbar,
+:root[data-theme="graphite"] .library,
+:root[data-theme="graphite"] .statusbar,
+:root[data-theme="graphite"] .view-toolbar,
+:root[data-theme="graphite"] .side-panel-header { background: var(--chrome); }
 /* menus and side bars are grey, the canvas and the cards are white */
 :root[data-theme="light"] .topbar { background: var(--chrome); }
 :root[data-theme="light"] .library,

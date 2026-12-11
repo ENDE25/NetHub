@@ -242,18 +242,28 @@
     }
   }
 
+  const THEME_INFO = {
+    dark: { label: 'Dark', icon: 'moon' },
+    light: { label: 'Light', icon: 'sun' },
+    graphite: { label: 'Graphite', icon: 'layers' }
+  };
+  function nextTheme() {
+    const t = UI.THEMES;
+    return t[(t.indexOf(UI.getTheme()) + 1) % t.length];
+  }
   function syncThemeButton() {
-    const light = UI.getTheme() === 'light';
-    $('btn-theme').innerHTML = Icons.svg(light ? 'moon' : 'sun', 17);
-    $('btn-theme').title = light ? 'Switch to the dark theme' : 'Switch to the light theme';
+    const cur = THEME_INFO[UI.getTheme()], next = THEME_INFO[nextTheme()];
+    $('btn-theme').innerHTML = Icons.svg(cur.icon, 17);
+    $('btn-theme').title = 'Theme: ' + cur.label + ' (click for ' + next.label + ')';
   }
 
   // Colours that depend on the theme are computed while rendering, so everything is redrawn after switching.
-  function toggleTheme() {
-    UI.applyTheme(UI.getTheme() === 'light' ? 'dark' : 'light', true);
+  function setTheme(t) {
+    UI.applyTheme(t, true);
     syncThemeButton();
     fullRefresh();
   }
+  function toggleTheme() { setTheme(nextTheme()); }
 
   function setLayer(layer) {
     const s = getState();
@@ -1021,7 +1031,10 @@
   function openPalette() {
     const cmds = [
       { label: 'Review the network', icon: 'checkCircle', run: openValidation, keywords: 'validate check errors' },
-      { label: 'Toggle light / dark theme', icon: 'sun', run: () => toggleTheme(), keywords: 'theme dark light mode appearance' },
+      { label: 'Next theme', icon: 'sun', run: () => toggleTheme(), keywords: 'theme dark light mode appearance' },
+      { label: 'Theme: Dark', icon: 'moon', run: () => setTheme('dark'), keywords: 'theme appearance mode' },
+      { label: 'Theme: Light', icon: 'sun', run: () => setTheme('light'), keywords: 'theme appearance mode' },
+      { label: 'Theme: Graphite', icon: 'layers', run: () => setTheme('graphite'), keywords: 'theme appearance mode' },
       { label: 'Auto-arrange the map', icon: 'wand', run: () => { setView('map'); onZoomControl('layout'); }, keywords: 'layout organize' },
       { label: 'Separate overlapping nodes', icon: 'wand', run: () => { setView('map'); const n = topology.separateOverlaps(); UI.toast(n ? n + ' nodes separated.' : 'No overlapping nodes.', 'info'); }, keywords: 'overlap collisions' },
       { label: 'Go to: Map', icon: 'map', run: () => setView('map') }, { label: 'Go to: Inventory', icon: 'table', run: () => setView('inventory') },

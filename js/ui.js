@@ -32,7 +32,8 @@
   // Colours the user picks (networks, overlays, cable media) are stored once; ink() adapts them to the current
   // background so they stay legible: darkened on the light theme, lightened on the dark one.
   const THEME_KEY = 'nethub-theme';
-  const SURFACES = { light: '#ffffff', dark: '#171e28' };
+  const SURFACES = { light: '#ffffff', dark: '#171e28', graphite: '#202020' };
+  const THEMES = ['dark', 'light', 'graphite'];
   let theme = 'dark';
   const inkCache = new Map();
 
@@ -88,14 +89,14 @@
   }
   function getTheme() { return theme; }
   function applyTheme(t, persist) {
-    theme = t === 'light' ? 'light' : 'dark';
+    theme = THEMES.includes(t) ? t : 'dark';
     document.documentElement.dataset.theme = theme;
     if (persist) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ } }
   }
   function initTheme() {
     let t = null;
     try { t = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
-    if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    if (!THEMES.includes(t)) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     applyTheme(t, false);
   }
   initTheme();
@@ -334,7 +335,7 @@
 
   global.NetHub.UI = {
     modal, confirm, toast, button, escapeHtml, closeModal, colorForText,
-    ink, labelColor, onColor, WHEEL, getTheme, applyTheme, contrast,
+    ink, labelColor, onColor, WHEEL, getTheme, applyTheme, THEMES, contrast,
     menu, showMenuAt, closeMenu, prompt, debounce, copyText, download, isTyping
   };
 
